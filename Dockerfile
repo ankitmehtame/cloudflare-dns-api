@@ -7,6 +7,7 @@ WORKDIR /app
 COPY *.sln ./
 COPY CloudflareDnsApi/*.csproj ./CloudflareDnsApi/
 COPY CloudflareDnsApi.Tests/*.csproj ./CloudflareDnsApi.Tests/
+COPY Directory.Packages.props .
 
 COPY CloudflareDnsApi/. ./CloudflareDnsApi/
 COPY CloudflareDnsApi.Tests/. ./CloudflareDnsApi.Tests/
