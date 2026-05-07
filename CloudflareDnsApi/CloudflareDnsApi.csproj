@@ -5,9 +5,9 @@
     <ImplicitUsings>enable</ImplicitUsings>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.*"/>
-    <PackageReference Include="Swashbuckle.AspNetCore" Version="*"/>
-    <PackageReference Include="OneOf" Version="*"/>
-    <PackageReference Include="Semver" Version="*"/>
+    <PackageReference Include="Microsoft.AspNetCore.OpenApi" />
+    <PackageReference Include="Swashbuckle.AspNetCore" />
+    <PackageReference Include="OneOf" />
+    <PackageReference Include="Semver" />
   </ItemGroup>
 </Project>
