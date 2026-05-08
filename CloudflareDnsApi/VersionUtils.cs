@@ -1,8 +1,8 @@
-using System.Reflection;
-using System.Text.Json;
-using Semver;
-
 namespace CloudflareDnsApi;
+
+using System.Reflection;
+using Semver;
+using System.Text.Json;
 
 public static class VersionUtils
 {
