@@ -4,7 +4,7 @@ WORKDIR /app
 
 # Copy the solution file, all project files (*.csproj), and all source code
 # We copy everything needed for build and restore in one go
-COPY *.sln ./
+COPY *.slnx ./
 COPY CloudflareDnsApi/*.csproj ./CloudflareDnsApi/
 COPY CloudflareDnsApi.Tests/*.csproj ./CloudflareDnsApi.Tests/
 COPY Directory.Packages.props .
@@ -14,7 +14,7 @@ COPY CloudflareDnsApi.Tests/. ./CloudflareDnsApi.Tests/
 
 # Build the entire solution
 # This command will implicitly perform a restore before building
-RUN dotnet build CloudflareDnsApi.sln -c Release
+RUN dotnet build CloudflareDnsApi.slnx -c Release
 
 # Publish the main application project
 # Use --no-build here as the build was already done in the previous step
