@@ -1,9 +1,9 @@
-using System.Net.Http.Headers;
-using System.Text;
-using System.Text.Json;
 using CloudflareDnsApi.Errors;
 using CloudflareDnsApi.Models;
 using OneOf;
+using System.Net.Http.Headers;
+using System.Text;
+using System.Text.Json;
 
 namespace CloudflareDnsApi.Services;
 
@@ -99,6 +99,7 @@ public class CloudflareService
         }
     }
 
+    // UpdateDnsRecordAsync method
     public async Task<OneOf<CloudflareDnsUpdate, CloudflareApiError, DnsRecordNotFoundError>> UpdateDnsRecordAsync(string recordName, DnsRecordType recordType, string content)
     {
         try
@@ -112,13 +113,12 @@ public class CloudflareService
                 return new CloudflareApiError((int)listResponse.StatusCode, errorContent);
             }
             var listResponseContent = await listResponse.Content.ReadAsStringAsync();
-            _logger.LogDebug("Response: {responseStatus} {responseContent}", (int)listResponse.StatusCode, listResponseContent);
             var listResult = JsonSerializer.Deserialize<CloudflareListDnsRecordsResponse>(listResponseContent, jsonOptions);
 
             if (listResult?.Result?.Length > 0)
             {
-                // Assuming the first record with the matching name and type is the one we want to update
-                var record = listResult.Result.FirstOrDefault(x => x.Type == recordType) ?? listResult.Result[0];
+                // Assuming the first record corresponds to the desired data
+                var record = listResult.Result.FirstOrDefault(x => x.Type == recordType && x.Name == recordName) ?? listResult.Result[0];
 
                 if (record.Type == recordType && record.Name == recordName && record.Content == content)
                 {
@@ -133,13 +133,13 @@ public class CloudflareService
                 var payload = new
                 {
                     type = recordType.ToString().ToUpperInvariant(),
-                    name = recordName,
-                    content = content,
-                    ttl = 60 // You can adjust the TTL as needed
+                    Name = recordName,
+                    Content = content,
+                    Ttl = 60 // You can adjust the TTL as needed
                 };
                 var jsonPayload = JsonSerializer.Serialize(payload);
                 var httpContent = new StringContent(jsonPayload, Encoding.UTF8, "application/json");
-                var updateResponse = await _httpClient.PutAsync(updateRecordUrl, httpContent);
+                var updateResponse = await _httpClient.PutAsync(updateRecordUrl, httpContent); // PUT request
                 if (!updateResponse.IsSuccessStatusCode)
                 {
                     var errorContent = await updateResponse.Content.ReadAsStringAsync();
@@ -163,13 +163,3 @@ public class CloudflareService
         }
     }
 }
-
-public record class CloudflareListDnsRecordsResponse(CloudflareDnsRecordResult[] Result, bool Success);
-
-public record class CloudflareGetDnsRecordResponse(CloudflareDnsRecordResult Result, bool Success);
-
-public record class CloudflareDnsRecordResult(string Id, DnsRecordType Type, string Name, string Content);
-
-public record class CloudflareUpdateDnsRecordResponse(bool Success);
-
-public enum CloudflareDnsUpdate { Updated, UpToDate, Unsuccessful };
