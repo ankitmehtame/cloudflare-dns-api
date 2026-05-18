@@ -21,7 +21,7 @@
 - Endpoint wiring is in `CloudflareDnsApi/Program.cs`; Cloudflare HTTP calls and env loading are in `Services/CloudflareService.cs`.
 - JSON behavior is centralized in `JsonUtils.ConfigureOptions()` and includes case-insensitive properties plus string enum conversion; use it for Cloudflare response/request serialization paths.
 - Although `DnsRecordType` includes `AAAA`, `POST /api/dns` currently accepts only `A` and `CNAME`; do not assume all enum values are API-supported.
-- Version display uses `VersionUtils`: local/dev reads `version.json`, while Production reads assembly informational version. CI uses Nerdbank.GitVersioning plus `dotnet-setversion` before build.
+- Version display uses `VersionUtils`: local/dev reads `version.json`, while Production reads assembly informational version plus Docker-provided `APP_BUILD_ID`/`APP_COMMIT`.
 
 ## CI / Release
 - GitHub Actions builds on every branch push and PR to `main` using .NET SDK `10.0`, then runs Release tests before Docker buildx.

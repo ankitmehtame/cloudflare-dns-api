@@ -33,14 +33,6 @@ jobs:
       with:
         dotnet-version: ${{ env.DOTNET_SDK_VERSION }}
 
-    - name: Versioning - Update projects
-      run: |
-        echo ${{ steps.nbgv.outputs.SemVer2 }}
-        echo "Installing tool dotnet-setversion"
-        dotnet tool install -g dotnet-setversion
-        echo "Setting version for projects"
-        setversion --recursive ${{ steps.nbgv.outputs.SemVer2 }}
-
     - name: Restore Dependencies
       run: dotnet restore
 
@@ -91,3 +83,7 @@ jobs:
         build-args: |
           APP_BUILD_ID=${{ github.run_number }}
           APP_COMMIT=${{ github.sha }}
+          VERSION=${{ steps.nbgv.outputs.SemVer2 }}
+          ASSEMBLY_VERSION=${{ steps.nbgv.outputs.AssemblyVersion }}
+          FILE_VERSION=${{ steps.nbgv.outputs.AssemblyFileVersion }}
+          INFORMATIONAL_VERSION=${{ steps.nbgv.outputs.AssemblyInformationalVersion }}
