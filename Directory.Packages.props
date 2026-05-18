@@ -5,6 +5,7 @@
   <ItemGroup>
     <PackageVersion Include="Microsoft.AspNetCore.OpenApi" Version="10.0.7" />
     <PackageVersion Include="Moq" Version="4.20.72" />
+    <PackageVersion Include="Nerdbank.GitVersioning" Version="3.9.50" />
     <PackageVersion Include="OneOf" Version="3.0.271" />
     <PackageVersion Include="Semver" Version="3.0.0" />
     <PackageVersion Include="Swashbuckle.AspNetCore" Version="10.1.7" />
