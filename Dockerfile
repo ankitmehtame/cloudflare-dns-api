@@ -23,5 +23,9 @@ RUN dotnet publish CloudflareDnsApi/CloudflareDnsApi.csproj -c Release -o out --
 # Create a runtime image
 FROM mcr.microsoft.com/dotnet/aspnet:10.0 AS runtime
 WORKDIR /app
+ARG APP_BUILD_ID=local
+ARG APP_COMMIT=unknown
+ENV APP_BUILD_ID=${APP_BUILD_ID}
+ENV APP_COMMIT=${APP_COMMIT}
 COPY --from=build /app/out ./
 ENTRYPOINT ["dotnet", "CloudflareDnsApi.dll"]
