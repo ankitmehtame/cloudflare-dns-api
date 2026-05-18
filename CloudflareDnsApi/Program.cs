@@ -22,7 +22,7 @@ builder.Services.AddSwaggerGen(c =>
     {
         Title = "Cloudflare DNS API",
         Version = VersionUtils.AssemblyVersion,
-        Description = $"v{VersionUtils.InfoVersion} A simple API to manage Cloudflare DNS entries.",
+        Description = VersionUtils.DisplayVersion,
         Contact = new Microsoft.OpenApi.OpenApiContact
         {
             Name = "Ankit",
@@ -104,7 +104,7 @@ app.MapGet("/api/dns/{name}", async (string name, CloudflareService cloudflareSe
 .WithName("GetDnsRecord");
 
 var logger = app.Services.GetService<ILogger<Program>>() ?? throw new InvalidOperationException("Logger is not found");
-logger.LogInformation("Info version is {InfoVersion}", VersionUtils.InfoVersion);
+logger.LogInformation("Info version is {InfoVersion}, build is {BuildId}, commit is {Commit}", VersionUtils.InfoVersion, VersionUtils.BuildId, VersionUtils.Commit);
 
 try
 {
